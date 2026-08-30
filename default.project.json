@@ -1,0 +1,45 @@
+{
+  "name": "CursedDomain",
+  "tree": {
+    "$className": "DataModel",
+
+    "ReplicatedStorage": {
+      "$path": "src/ReplicatedStorage"
+    },
+
+    "ServerScriptService": {
+      "$path": "src/ServerScriptService"
+    },
+
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$path": "src/StarterPlayer/StarterPlayerScripts"
+      }
+    },
+
+    "StarterGui": {
+      "$path": "src/StarterGui"
+    },
+
+    "StarterPack": {
+      "$path": "src/StarterPack"
+    },
+
+    "Workspace": {
+      "$path": "src/Workspace"
+    },
+
+    "ReplicatedFirst": {
+      "$path": "src/ReplicatedFirst"
+    },
+
+    "Lighting": {
+      "$path": "src/Lighting"
+    },
+
+    "SoundService": {
+      "$className": "SoundService"
+    }
+  }
+}

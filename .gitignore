@@ -1,0 +1,4 @@
+# CursedDomain prototype - build artifacts
+Rojo project files are the source of truth.
+Ignore build outputs and the live Rojo watch cache.
+package root: *.rbxl;*.rbxlx;server/;client/;*.rbxm
