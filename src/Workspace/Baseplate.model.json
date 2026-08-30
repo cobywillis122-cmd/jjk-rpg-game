@@ -1,0 +1,16 @@
+{
+  "ClassName": "Part",
+  "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "CanQuery": true,
+    "CanTouch": true,
+    "CastShadow": false,
+    "Color": [0.07, 0.07, 0.09],
+    "Material": "Concrete",
+    "Size": [512, 8, 512],
+    "CFrame": [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, 0],
+    "BottomSurface": "Smooth",
+    "TopSurface": "Smooth"
+  }
+}

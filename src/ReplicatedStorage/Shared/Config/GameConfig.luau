@@ -25,7 +25,7 @@ local GameConfig = {
     Shared = ReplicatedStorage:WaitForChild("Shared"),
 
     -- Core loop timing (per session rhythm, GDD §2.2) ----------------------
-    DefaultPlayerSpawn = CFrame.new(0, 50, 0),
+    DefaultPlayerSpawn = CFrame.new(0, 2, 0),
     RespawnTime = 5,
 
     -- Combo / CE gates (GDD §4.2) ------------------------------------------
