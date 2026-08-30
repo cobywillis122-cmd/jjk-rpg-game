@@ -1,0 +1,18 @@
+{
+  "ClassName": "SpawnLocation",
+  "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "CanQuery": true,
+    "CanTouch": false,
+    "CastShadow": false,
+    "Color": [0.13, 0.13, 0.16],
+    "Material": "Concrete",
+    "Size": [12, 1, 12],
+    "CFrame": [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0],
+    "Duration": 5,
+    "Neutral": true,
+    "BottomSurface": "Smooth",
+    "TopSurface": "Smooth"
+  }
+}
