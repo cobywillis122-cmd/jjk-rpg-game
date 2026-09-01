@@ -10,6 +10,8 @@
     tappable PLAY button sized for thumbs.
 ]]
 
+local UserInputService = game:GetService("UserInputService")
+
 local Theme = require(script.Parent.Theme)
 local P = Theme.Palette
 local F = Theme.Fonts
@@ -24,6 +26,45 @@ function MainMenu.Build(playerGui: Player): ScreenGui
         ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
     })
     ui.Parent = playerGui
+
+    -- ---------------------------------------------------------------------------
+    --  Dismissal: the menu clears itself on ANY key / mouse button / tap, or via
+    --  a 3s auto-dismiss, so players can never get stuck behind the title screen.
+    --  The PLAY button below remains as an explicit "skip" option.
+    -- ---------------------------------------------------------------------------
+    local dismissed = false
+    local function dismiss()
+        if dismissed then
+            return
+        end
+        dismissed = true
+        ui.Enabled = false
+    end
+
+    -- Auto-dismiss after 3 seconds regardless of input.
+    task.delay(3, dismiss)
+
+    -- Dismiss on any keyboard key, any mouse button, or any touch / click on the
+    -- (full-screen) backdrop. The backdrop covers the whole viewport, so any
+    -- mouse click lands on it — InputBegan catches all of them regardless of
+    -- which button is pressed or which panel is under the cursor.
+    local inputConn = UserInputService.InputBegan:Connect(function(input: InputObject, _gameProcessed: boolean)
+        local t = input.UserInputType
+        local isKeyboard = t == Enum.UserInputType.Keyboard
+        local isMouse = t == Enum.UserInputType.MouseButton1
+            or t == Enum.UserInputType.MouseButton2
+            or t == Enum.UserInputType.MouseButton3
+        local isTouch = t == Enum.UserInputType.Touch
+        if isKeyboard or isMouse or isTouch then
+            dismiss()
+        end
+    end)
+
+    -- The menu is rebuilt on respawn (ResetOnSpawn = true); drop the listener
+    -- when it's destroyed so connections don't accumulate across spawns.
+    ui.Destroying:Connect(function()
+        inputConn:Disconnect()
+    end)
 
     -- Full-screen backdrop.
     local bg = Theme.frame("Backdrop", {
@@ -169,7 +210,7 @@ function MainMenu.Build(playerGui: Player): ScreenGui
     Theme.stroke(P.Violet, 2, 0, play)
     Theme.gradient(P.Imperial, P.VioletDark, 90, nil, play)
     play.MouseButton1Click:Connect(function()
-        ui.Enabled = false
+        dismiss()
     end)
 
     -- Fair-play pledge (brand, GDD §7.4).
