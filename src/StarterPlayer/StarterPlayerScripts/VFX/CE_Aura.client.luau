@@ -47,7 +47,10 @@ local function buildAura(character: Model)
 
     local root = Instance.new("Part")
     root.Name = "CEAura"
-    root.Anchored = true
+    -- NOT anchored: an Anchored part welded to HumanoidRootPart pins the whole
+    -- character in place ("character can't move"). The aura must ride the body,
+    -- so it stays unanchored + fully non-colliding.
+    root.Anchored = false
     root.CanCollide = false
     root.CanQuery = false
     root.CanTouch = false
