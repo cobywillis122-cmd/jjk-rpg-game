@@ -101,4 +101,6 @@ function Service.Client:GetCurrentGrade(player): number
     return if profile then profile.GradeIndex else Grades.START_INDEX
 end
 
+print("[GradeService] Loaded")
+
 return Service

@@ -127,4 +127,6 @@ function Service.Client:GetOwnedTechniques(player): any
     return (profile and profile.OwnedTechniques) or {}
 end
 
+print("[CursedTechniqueService] Loaded")
+
 return Service

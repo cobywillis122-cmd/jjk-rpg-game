@@ -143,4 +143,6 @@ function Service.Client:GetCe(player): any
     return if state then { state.Current, state.Max } else { 0, 0 }
 end
 
+print("[CursedEnergyService] Loaded")
+
 return Service

@@ -38,7 +38,19 @@ local Service = Knit.CreateService({
 local profiles = {} :: { [number]: Types.PlayerProfile }
 
 local STORE_NAME = "PlayerData_v1"
-local dataStore = DataStoreService:GetDataStore(STORE_NAME)
+-- Wrap DataStore setup in pcall: in Studio without API access (or any other
+-- DataStore failure) this must NOT crash the module — we fall back to an
+-- in-memory-only profile store so the game still boots and plays.
+local dataStore: DataStore? = nil
+local dsOk, storeOrErr = pcall(function()
+    return DataStoreService:GetDataStore(STORE_NAME)
+end)
+if dsOk then
+    dataStore = storeOrErr
+    print("[PlayerDataService] DataStore connected")
+else
+    warn(`[PlayerDataService] DataStore unavailable: {tostring(storeOrErr)} — running in-memory only (no persistence)`)
+end
 
 function Service:KnitInit()
     Players.PlayerRemoving:Connect(function(player)
@@ -115,9 +127,12 @@ end
 
 function Service:LoadPlayer(player: Player)
     local key = tostring(player.UserId)
-    local success, data = pcall(function()
-        return dataStore:GetAsync(key)
-    end)
+    local success, data = false, nil
+    if dataStore then
+        success, data = pcall(function()
+            return dataStore:GetAsync(key)
+        end)
+    end
 
     if success and data then
         profiles[player.UserId] = deepMerge(defaultProfile(), data) :: Types.PlayerProfile
@@ -131,6 +146,10 @@ end
 function Service:SavePlayer(player: Player)
     local profile = profiles[player.UserId]
     if not profile then
+        return
+    end
+    -- In-memory-only mode: nothing to persist, keep the profile cached.
+    if not dataStore then
         return
     end
     local key = tostring(player.UserId)
@@ -189,5 +208,7 @@ function Service.Client:GetProfileSummary(player): any
         gradeIndex = profile.GradeIndex,
     }
 end
+
+print("[PlayerDataService] Loaded")
 
 return Service

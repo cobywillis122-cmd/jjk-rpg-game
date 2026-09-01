@@ -22,7 +22,16 @@ local VFX = require(script.Parent.VFXCommon)
 -- spiritModel -> { light, glow, tele, color, dead }
 local bound = {} :: { [Model]: { Light: PointLight, Glow: ParticleEmitter, Tele: boolean, Color: Color3 } }
 
-local folder = Workspace:WaitForChild("CursedSpirits")
+-- Non-blocking lookup of the server's CursedSpirits folder.
+-- IMPORTANT: a bare WaitForChild here would block the client FOREVER if the
+-- server never creates the folder (e.g. services failed to boot). Passing a
+-- timeout makes it yield up to 10s, then we bail out gracefully.
+local folder = Workspace:WaitForChild("CursedSpirits", 10)
+
+if not folder then
+    warn("[SpiritTelegraphVFX] CursedSpirits folder not found within 10s — VFX disabled")
+    return nil
+end
 
 local function bindSpirit(model: Model)
     if not model:IsA("Model") then

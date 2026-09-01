@@ -387,4 +387,6 @@ function Service:GetNearestSpirit(player: Player, range: number)
     return best
 end
 
+print("[HuntingService] Loaded")
+
 return Service

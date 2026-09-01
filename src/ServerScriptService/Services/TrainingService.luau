@@ -97,4 +97,6 @@ function Service.Client:GetSessionsRemaining(player): number
 	return math.max(0, Training.MaxSessionsPerDay - profile.Training.SessionsUsedToday)
 end
 
+print("[TrainingService] Loaded")
+
 return Service

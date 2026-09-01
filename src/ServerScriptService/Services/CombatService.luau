@@ -392,4 +392,6 @@ function Service.Client:GetHealth(player): any
     return if s then { s.Current, s.Max } else { 100, 100 }
 end
 
+print("[CombatService] Loaded")
+
 return Service
