@@ -24,9 +24,9 @@ local Service = Knit.CreateService({
     Name = "CursedEnergyService",
     Client = {
         CeChanged = Knit.CreateSignal(),
-        GetCe = Knit.CreateRemoteFunction(),
+        GetCe = nil,
         -- Heal(player) -> { success, healed }
-        Heal = Knit.CreateRemoteFunction(),
+        Heal = nil,
     }
 })
 
@@ -144,5 +144,9 @@ function Service.Client:GetCe(player): any
 end
 
 print("[CursedEnergyService] Loaded")
+
+-- Knit 1.7 Client remote methods (set after Service methods defined)
+Service.Client.GetCe = Service.Client.GetCe
+Service.Client.Heal = Service.Client.Heal
 
 return Service

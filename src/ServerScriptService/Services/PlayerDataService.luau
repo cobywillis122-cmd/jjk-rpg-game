@@ -28,9 +28,9 @@ local Service = Knit.CreateService({
     Name = "PlayerDataService",
     Client = {
         -- SpendStatPoint(player, statName) -> { success, statName, newValue, statPointsLeft }
-        SpendStatPoint = Knit.CreateRemoteFunction(),
+        SpendStatPoint = nil,
         -- GetProfileSummary(player) -> { stats, statPoints, techniquePoints, gradeIndex }
-        GetProfileSummary = Knit.CreateRemoteFunction(),
+        GetProfileSummary = nil,
     }
 })
 
@@ -210,5 +210,9 @@ function Service.Client:GetProfileSummary(player): any
 end
 
 print("[PlayerDataService] Loaded")
+
+-- Knit 1.7 Client remote methods (set after Service methods defined)
+Service.Client.SpendStatPoint = Service.Client.SpendStatPoint
+Service.Client.GetProfileSummary = Service.Client.GetProfileSummary
 
 return Service

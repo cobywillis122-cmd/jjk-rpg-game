@@ -21,8 +21,8 @@ local Training = require(ReplicatedStorage.Shared.Config.Training)
 local Service = Knit.CreateService({
 	Name = "TrainingService",
 	Client = {
-		GetSessionsRemaining = Knit.CreateRemoteFunction(),
-		CompleteTrainingSession = Knit.CreateRemoteFunction(),
+		GetSessionsRemaining = nil,
+		CompleteTrainingSession = nil,
 		TrainingUpdated = Knit.CreateSignal(),
 	}
 })
@@ -98,5 +98,9 @@ function Service.Client:GetSessionsRemaining(player): number
 end
 
 print("[TrainingService] Loaded")
+
+-- Knit 1.7 Client remote methods (set after Service methods defined)
+Service.Client.GetSessionsRemaining = Service.Client.GetSessionsRemaining
+Service.Client.CompleteTrainingSession = Service.Client.CompleteTrainingSession
 
 return Service

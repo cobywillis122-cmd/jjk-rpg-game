@@ -35,13 +35,13 @@ local CombatMath = require(ReplicatedStorage.Shared.Gameplay.CombatMath)
 local Service = Knit.CreateService({
     Name = "CombatService",
     Client = {
-        RequestMove = Knit.CreateRemoteFunction(),
+        RequestMove = nil,
         CombatEvent = Knit.CreateSignal(),
-        GetComboInfo = Knit.CreateRemoteFunction(),
-        GetHealth = Knit.CreateRemoteFunction(),
+        GetComboInfo = nil,
+        GetHealth = nil,
         HealthChanged = Knit.CreateSignal(),
         -- Parry(player) -> used by client to request a counter (alt path).
-        RequestParry = Knit.CreateRemoteFunction(),
+        RequestParry = nil,
     }
 })
 
@@ -393,5 +393,11 @@ function Service.Client:GetHealth(player): any
 end
 
 print("[CombatService] Loaded")
+
+-- Knit 1.7 Client remote methods (set after Service methods defined)
+Service.Client.RequestMove = Service.Client.RequestMove
+Service.Client.GetComboInfo = Service.Client.GetComboInfo
+Service.Client.GetHealth = Service.Client.GetHealth
+Service.Client.RequestParry = Service.Client.RequestParry
 
 return Service

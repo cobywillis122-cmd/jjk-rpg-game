@@ -22,12 +22,12 @@ local CombatMath = require(ReplicatedStorage.Shared.Gameplay.CombatMath)
 local Service = Knit.CreateService({
     Name = "CursedTechniqueService",
     Client = {
-        GrantStartingTechnique = Knit.CreateRemoteFunction(),
-        GetOwnedTechniques = Knit.CreateRemoteFunction(),
+        GrantStartingTechnique = nil,
+        GetOwnedTechniques = nil,
         -- GetMastery(player, techniqueId) -> { mastery, stageIndex, stageName }
-        GetMastery = Knit.CreateRemoteFunction(),
+        GetMastery = nil,
         -- AddMasteryPoints(player, techniqueId, points) -> { success, ... }
-        AddMasteryPoints = Knit.CreateRemoteFunction(),
+        AddMasteryPoints = nil,
         -- Fired to player when their mastery level changes.
         MasteryChanged = Knit.CreateSignal(),
     }
@@ -128,5 +128,11 @@ function Service.Client:GetOwnedTechniques(player): any
 end
 
 print("[CursedTechniqueService] Loaded")
+
+-- Knit 1.7 Client remote methods (set after Service methods defined)
+Service.Client.GrantStartingTechnique = Service.Client.GrantStartingTechnique
+Service.Client.GetOwnedTechniques = Service.Client.GetOwnedTechniques
+Service.Client.GetMastery = Service.Client.GetMastery
+Service.Client.AddMasteryPoints = Service.Client.AddMasteryPoints
 
 return Service

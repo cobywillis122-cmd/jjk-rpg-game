@@ -21,8 +21,8 @@ local Grades = require(ReplicatedStorage.Shared.Config.Grades)
 local Service = Knit.CreateService({
     Name = "GradeService",
     Client = {
-        GetCurrentGrade = Knit.CreateRemoteFunction(),
-        RequestPromotion = Knit.CreateRemoteFunction(),
+        GetCurrentGrade = nil,
+        RequestPromotion = nil,
         GradeChanged = Knit.CreateSignal(),
     }
 })
@@ -102,5 +102,9 @@ function Service.Client:GetCurrentGrade(player): number
 end
 
 print("[GradeService] Loaded")
+
+-- Knit 1.7 Client remote methods (set after Service methods defined)
+Service.Client.GetCurrentGrade = Service.Client.GetCurrentGrade
+Service.Client.RequestPromotion = Service.Client.RequestPromotion
 
 return Service

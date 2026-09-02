@@ -28,10 +28,10 @@ local GameConfig = require(ReplicatedStorage.Shared.Config.GameConfig)
 local Service = Knit.CreateService({
     Name = "HuntingService",
     Client = {
-        SpawnZone = Knit.CreateRemoteFunction(),
+        SpawnZone = nil,
         ZoneUpdated = Knit.CreateSignal(),
         -- GetZoneState(player) -> { spiritCount, bossActive, cleared }
-        GetZoneState = Knit.CreateRemoteFunction(),
+        GetZoneState = nil,
     }
 })
 
@@ -388,5 +388,9 @@ function Service:GetNearestSpirit(player: Player, range: number)
 end
 
 print("[HuntingService] Loaded")
+
+-- Knit 1.7 Client remote methods (set after Service methods defined)
+Service.Client.SpawnZone = Service.Client.SpawnZone
+Service.Client.GetZoneState = Service.Client.GetZoneState
 
 return Service
